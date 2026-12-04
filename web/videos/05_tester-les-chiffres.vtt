@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.320 --> 00:00:02.474
+Un graphique peut être lisible et faux.
+
+00:00:02.634 --> 00:00:04.637
+Voici comment vérifier ton application.
+
+00:00:06.320 --> 00:00:08.108
+Teste d’abord un calcul simple.
+
+00:00:08.268 --> 00:00:11.163
+Ensuite, compare à un résultat établi à la main.
+
+00:00:11.323 --> 00:00:14.992
+Enfin, rejoue le parcours complet, comme le ferait l’utilisateur.
+
+00:00:17.320 --> 00:00:21.208
+Injecte un doublon, un chiffre d’affaires manquant et un dénominateur nul.
+
+00:00:21.368 --> 00:00:25.816
+Vérifie que l’application bloque ou signale le calcul, sans inventer de chiffre.
+
+00:00:28.320 --> 00:00:29.834
+Le rapport s’est téléchargé.
+
+00:00:29.994 --> 00:00:31.918
+Est-ce suffisant pour valider l’export ?
+
+00:00:37.320 --> 00:00:37.709
+Non.
+
+00:00:37.869 --> 00:00:39.711
+Rouvre le fichier hors ligne.
+
+00:00:39.871 --> 00:00:43.592
+Compare les sources, les périodes et les chiffres à ceux de l’écran.
+
+00:00:43.752 --> 00:00:46.455
+Note le résultat attendu et le résultat observé.
+
