@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.320 --> 00:00:02.594
+Avec Claude, avance en petites étapes.
+
+00:00:02.754 --> 00:00:05.419
+Commence par un test, pas par toute l’application.
+
+00:00:06.320 --> 00:00:08.369
+Écris le résultat attendu avant de coder.
+
+00:00:08.529 --> 00:00:13.677
+Avec dix mille sessions et cinq cents commandes, ton taux doit être exactement de cinq pour cent.
+
+00:00:17.320 --> 00:00:23.216
+Fais calculer les indicateurs par une fonction, puis branche l’interface et l’export sur ce même calcul.
+
+00:00:23.376 --> 00:00:24.645
+Relis chaque changement.
+
+00:00:28.320 --> 00:00:30.759
+L’écran indique cinq virgule cinq pour cent.
+
+00:00:30.919 --> 00:00:33.088
+Faut-il corriger le test ou le calcul ?
+
+00:00:37.320 --> 00:00:38.454
+Garde le test.
+
+00:00:38.614 --> 00:00:40.837
+Corrige le calcul pour diviser les sommes.
+
+00:00:40.997 --> 00:00:43.912
+Puis vérifie le comportement si un canal manque.
+
+00:00:44.072 --> 00:00:46.282
+Remets le code et les preuves de test.
+

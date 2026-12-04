@@ -1,6 +1,7 @@
 // Public training module. All data are synthetic; no AI request from the browser.
 import {lessons} from './vibe-lessons.mjs';
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const videoStems=["01_cadrer-la-decision", "02_contrat-kpi", "03_decomposer-le-ca", "04_construire-avec-claude", "05_tester-les-chiffres", "06_concevoir-le-test", "07_projet-mix-acquisition"];
 function moduleView(lesson,index){
  const n=String(index+1).padStart(2,'0');
  return `<details class="panel vibe-module" id="vibe-${lesson.id}" ${index===0?'open':''}>
@@ -8,6 +9,14 @@ function moduleView(lesson,index){
   <div class="vibe-module-body">
    <p><strong>Objectif.</strong> ${esc(lesson.goal)}</p>
    <p class="notice"><strong>Livrable :</strong> ${esc(lesson.deliverable)}</p>
+   <figure class="vibe-video">
+    <figcaption><strong>Capsule animée · 49 s</strong><span>Voix off en français et sous-titres activables.</span></figcaption>
+    <video controls playsinline preload="none" width="360" height="640" poster="./videos/${videoStems[index]}.jpg" aria-label="Capsule : ${esc(lesson.title)}">
+     <source src="./videos/${videoStems[index]}.mp4" type="video/mp4">
+     <track kind="captions" src="./videos/${videoStems[index]}.vtt" srclang="fr" label="Français">
+     <a href="./videos/${videoStems[index]}.mp4">Télécharger la capsule vidéo</a>
+    </video>
+   </figure>
    ${lesson.blocks.map(([heading,body])=>`<section><h3>${esc(heading)}</h3><p>${esc(body)}</p></section>`).join('')}
    ${lesson.example?`<section><h3>${esc(lesson.example[0])}</h3><pre class="vibe-code"><code>${esc(lesson.example[1])}</code></pre></section>`:''}
    <section aria-label="Mise en pratique"><h3>À vous de faire</h3><p>${esc(lesson.exercise)}</p>

@@ -61,3 +61,20 @@ test('Le jeu du projet confirme le mix sans changement des taux par canal',async
  assert.throws(()=>readFixture(csv.replace(',4000,320,',',,320,')),/Ligne invalide/);
  assert.throws(()=>readFixture(csv.replace(',4000,320,',',0,320,')),/incohérents/);
 });
+
+test('Chaque module a sa capsule, son affiche et ses sous-titres français',async()=>{
+ const main={innerHTML:'',querySelector:()=>({addEventListener(){}})};
+ renderVibeCourse({main});
+ const players=[...main.innerHTML.matchAll(/<video[^>]+poster="\.\/(videos\/[^"]+)"[^>]*>\s*<source src="\.\/(videos\/[^"]+)" type="video\/mp4">\s*<track kind="captions" src="\.\/(videos\/[^"]+)" srclang="fr"/g)];
+ assert.equal(players.length,7);
+ assert.equal(new Set(players.map(p=>p[2])).size,7);
+ for(const [,poster,mp4,vtt] of players){
+  const media=await readFile(new URL('../web/'+mp4,import.meta.url));
+  assert.equal(media.toString('ascii',4,8),'ftyp');
+  const cover=await readFile(new URL('../web/'+poster,import.meta.url));
+  assert.equal(cover.readUInt16BE(0),0xffd8);
+  assert.match(await readFile(new URL('../web/'+vtt,import.meta.url),'utf8'),/^WEBVTT/);
+ }
+ assert.equal((main.innerHTML.match(/preload="none"/g)||[]).length,7);
+ assert.doesNotMatch(main.innerHTML,/<video[^>]+autoplay/);
+});

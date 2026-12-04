@@ -1,0 +1,38 @@
+WEBVTT
+
+00:00:00.320 --> 00:00:04.477
+Pour calculer un taux global, n’utilise pas la moyenne des taux par canal.
+
+00:00:06.320 --> 00:00:09.804
+Le canal C R M transforme huit pour cent de ses sessions.
+
+00:00:09.964 --> 00:00:11.923
+Le trafic payant, trois pour cent.
+
+00:00:12.083 --> 00:00:14.346
+Mais ces canaux n’ont pas le même volume.
+
+00:00:17.320 --> 00:00:18.894
+Additionne d’abord les volumes.
+
+00:00:19.054 --> 00:00:21.916
+Cinq cents commandes sur dix mille sessions donnent cinq pour cent.
+
+00:00:22.076 --> 00:00:23.405
+Pas cinq virgule cinq.
+
+00:00:28.320 --> 00:00:30.383
+Et si les sessions du trafic payant manquent ?
+
+00:00:30.543 --> 00:00:32.253
+Peut-on publier le taux global ?
+
+00:00:37.320 --> 00:00:39.802
+Non, le dénominateur est incomplet.
+
+00:00:39.962 --> 00:00:43.531
+Et zéro session avec des commandes, c’est une incohérence à vérifier.
+
+00:00:43.691 --> 00:00:45.182
+Inconnu ne veut pas dire zéro.
+
