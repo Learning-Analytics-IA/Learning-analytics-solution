@@ -1,0 +1,5 @@
+periode,canal,sessions,commandes,ca_net_centimes
+reference,crm,4000,320,1920000
+reference,paid,6000,180,1080000
+observee,crm,3000,240,1440000
+observee,paid,9000,270,1620000
