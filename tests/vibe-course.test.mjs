@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {labCase,periodMetrics,simulateMix} from '../web/vibe-lab.mjs';
 import {renderVibeCourse} from '../web/vibe-course.mjs';
 import {buildReport,demoPayload} from '../web/driver-core.mjs';
 
@@ -8,7 +9,8 @@ test('La formation présente sept modules, un accès outil et un exercice corrig
   const events={};
   const form={addEventListener:(name,cb)=>{events[name]=cb;},querySelector:()=>selected?{value:selected}:null};
   const feedback={textContent:''};
-  const main={innerHTML:'',querySelector:selector=>selector==='#vibe-quiz'?form:feedback};
+  const labNode={valueAsNumber:25,addEventListener(){},setAttribute(){}};
+  const main={innerHTML:'',querySelector:selector=>selector==='#vibe-quiz'?form:selector==='#vibe-feedback'?feedback:labNode};
   renderVibeCourse({main});
   assert.equal((main.innerHTML.match(/<textarea /g)??[]).length,7);
   assert.match(main.innerHTML, /href="#outil"/);
@@ -63,7 +65,7 @@ test('Le jeu du projet confirme le mix sans changement des taux par canal',async
 });
 
 test('Chaque module a sa capsule, son affiche et ses sous-titres français',async()=>{
- const main={innerHTML:'',querySelector:()=>({addEventListener(){}})};
+ const main={innerHTML:'',querySelector:()=>({valueAsNumber:25,addEventListener(){},setAttribute(){}})};
  renderVibeCourse({main});
  const players=[...main.innerHTML.matchAll(/<video[^>]+poster="\.\/(videos\/[^"]+)"[^>]*>\s*<source src="\.\/(videos\/[^"]+)" type="video\/mp4">\s*<track kind="captions" src="\.\/(videos\/[^"]+)" srclang="fr"/g)];
  assert.equal(players.length,7);
@@ -77,4 +79,43 @@ test('Chaque module a sa capsule, son affiche et ses sous-titres français',asyn
  }
  assert.equal((main.innerHTML.match(/preload="none"/g)||[]).length,7);
  assert.doesNotMatch(main.innerHTML,/<video[^>]+autoplay/);
+});
+
+test('Le simulateur utilise le même jeu que le projet et retrouve les agrégats',async()=>{
+ const csv=await readFile(new URL('../web/downloads/atelier-mix-acquisition.csv',import.meta.url),'utf8');
+ assert.deepEqual(labCase,readFixture(csv));
+ assert.deepEqual(periodMetrics('reference'),{sessions:10000,orders:500,revenueCents:3000000,rate:.05,revenuePerSession:3,crmShare:.4});
+ assert.deepEqual(periodMetrics('observee'),{sessions:12000,orders:510,revenueCents:3060000,rate:.0425,revenuePerSession:2.55,crmShare:.25});
+ assert.throws(()=>periodMetrics('inconnue'),RangeError);
+ for(const [share,rate,revenue] of [[0,.03,1.8],[25,.0425,2.55],[40,.05,3],[100,.08,4.8]]){
+  const sim=simulateMix(share);
+  assert.ok(Math.abs(sim.rate-rate)<1e-12);
+  assert.ok(Math.abs(sim.revenuePerSession-revenue)<1e-12);
+ }
+ for(const invalid of [-1,101,NaN,12.5,'40']) assert.throws(()=>simulateMix(invalid),RangeError);
+});
+
+test('Les commandes du simulateur mettent à jour le résultat sans changer le réel',()=>{
+ const nodes=new Map();
+ const main={innerHTML:'',querySelector(key){
+  if(!nodes.has(key)) nodes.set(key,{valueAsNumber:25,textContent:'',events:{},attrs:{},
+    addEventListener(event,cb){this.events[event]=cb;},
+    setAttribute(name,value){this.attrs[name]=value;},focus(){this.focused=true;}});
+  return nodes.get(key);
+ }};
+ renderVibeCourse({main});
+ assert.match(main.innerHTML,/12[\s\u202f]000/);
+ const initialView=main.innerHTML;
+ assert.match(nodes.get('#mix-result').textContent,/4,25 %/);
+ nodes.get('#mix-reference').events.click();
+ assert.match(nodes.get('#mix-result').textContent,/5,00 %.*\+0,75 pt/);
+ assert.equal(nodes.get('#mix-crm').attrs['aria-valuetext'],'40 % CRM');
+ nodes.get('#mix-crm').valueAsNumber=100;
+ nodes.get('#mix-crm').events.input();
+ assert.match(nodes.get('#mix-result').textContent,/8,00 %/);
+ nodes.get('#mix-observed').events.click();
+ assert.match(nodes.get('#mix-result').textContent,/4,25 %/);
+ assert.equal(main.innerHTML,initialView);
+ nodes.get('#vibe-jump-lab').events.click();
+ assert.equal(nodes.get('#vibe-lab-title').focused,true);
 });
