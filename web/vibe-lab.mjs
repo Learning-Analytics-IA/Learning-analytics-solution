@@ -33,7 +33,7 @@ const integer=new Intl.NumberFormat('fr-FR');
 const pct=rate=>decimal.format(rate*100)+' %';
 const eur=value=>decimal.format(value)+' €';
 const points=delta=>{
-  const rounded=Math.round(delta*10000)/100;
+  const rounded=Math.round(delta*10000)/100 || 0;
   return (rounded>0?'+':'')+decimal.format(rounded)+' pt';
 };
 const ref=periodMetrics('reference'), obs=periodMetrics('observee');
