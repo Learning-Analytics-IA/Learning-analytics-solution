@@ -106,7 +106,7 @@ test('Les commandes du simulateur mettent à jour le résultat sans changer le r
  renderVibeCourse({main});
  assert.match(main.innerHTML,/12[\s\u202f]000/);
  const initialView=main.innerHTML;
- assert.match(nodes.get('#mix-result').textContent,/4,25 %/);
+ assert.match(nodes.get('#mix-result').textContent,/4,25 % \(0,00 pt vs observé\)/);
  nodes.get('#mix-reference').events.click();
  assert.match(nodes.get('#mix-result').textContent,/5,00 %.*\+0,75 pt/);
  assert.equal(nodes.get('#mix-crm').attrs['aria-valuetext'],'40 % CRM');
@@ -114,7 +114,7 @@ test('Les commandes du simulateur mettent à jour le résultat sans changer le r
  nodes.get('#mix-crm').events.input();
  assert.match(nodes.get('#mix-result').textContent,/8,00 %/);
  nodes.get('#mix-observed').events.click();
- assert.match(nodes.get('#mix-result').textContent,/4,25 %/);
+ assert.match(nodes.get('#mix-result').textContent,/4,25 % \(0,00 pt vs observé\)/);
  assert.equal(main.innerHTML,initialView);
  nodes.get('#vibe-jump-lab').events.click();
  assert.equal(nodes.get('#vibe-lab-title').focused,true);
