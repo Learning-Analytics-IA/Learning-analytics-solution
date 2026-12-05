@@ -39,12 +39,12 @@ const points=delta=>{
 const ref=periodMetrics('reference'), obs=periodMetrics('observee');
 const refShare=ref.crmShare*100, obsShare=obs.crmShare*100;
 
-export function mixLabView() {
+export function mixLabView({compact=false}={}) {
   const row=(title,m)=>`<tr><th scope="row">${title}</th><td>${integer.format(m.sessions)}</td><td>${integer.format(m.orders)}</td><td>${pct(m.rate)}</td><td>${eur(m.revenueCents/100)}</td><td>${eur(m.revenuePerSession)}</td></tr>`;
   return `<section class="section panel lesson vibe-lab" id="vibe-lab" aria-labelledby="vibe-lab-title">
-    <div class="eyebrow">ATELIER GUIDÉ · PROJET FINAL</div>
-    <h2 id="vibe-lab-title" tabindex="-1">Le taux baisse. Faut-il couper le budget paid ?</h2>
-    <p>Environ 30 minutes, comprises dans le projet final. Utilisez le simulateur sans compte ni code, puis reconstruisez-le dans votre propre data app avec les trois itérations ci-dessous.</p>
+    <div class="eyebrow">${compact?'CONTRÔLE GUIDÉ':'ATELIER GUIDÉ · PROJET FINAL'}</div>
+    <h2 id="vibe-lab-title" tabindex="-1">${compact?'Vérifier votre calcul avec le simulateur':'Le taux baisse. Faut-il couper le budget paid ?'}</h2>
+    ${compact?'':'<p>Environ 30 minutes, comprises dans le projet final. Utilisez le simulateur sans compte ni code, puis reconstruisez-le dans votre propre data app avec les trois itérations ci-dessous.</p>'}
     <div class="mix-lab-table" role="region" aria-label="Résultats observés par période" tabindex="0">
       <table><caption>Données fictives du projet final</caption>
         <thead><tr><th scope="col">Période</th><th scope="col">Sessions</th><th scope="col">Commandes</th><th scope="col">TT</th><th scope="col">CA net</th><th scope="col">CA / session</th></tr></thead>
@@ -66,7 +66,7 @@ export function mixLabView() {
         <p>Le CA total augmente de 600 € mais le CA par session recule de 3,00 € à 2,55 €. Sans coûts, marge ni mesure de l’incrémentalité, on n’a pas de base pour couper le paid. Une composition de trafic ne se règle pas directement comme un budget.</p>
       </details>
     </div>
-    <h3>2. Faites construire l’app par petites itérations</h3>
+    ${compact?'':`<h3>2. Faites construire l’app par petites itérations</h3>
     <details class="vibe-answer"><summary>Itération 1 · Cadrer et calculer</summary>
       <p><strong>Prompt :</strong> « Lis le CSV et le starter. L’utilisateur est le responsable acquisition. Il doit séparer effet mix et performance des canaux avant d’arbitrer. Propose les définitions de TT et CA/session puis écris une fonction pure qui calcule chaque KPI à partir des totaux. N’ajoute pas d’interface ni de dépendance. »</p>
       <p><strong>Feu vert :</strong> retrouvez indépendamment 5 % et 4,25 % ; refusez une clé période × canal en double. Si les sessions d’un canal sont nulles ou égales à zéro, signalez que son taux n’est pas calculable et n’affichez pas de simulation complète.</p>
@@ -81,7 +81,7 @@ export function mixLabView() {
     </details>
     <h3>3. Rendez une décision argumentée</h3>
     <p>Utilisez la fiche pour consigner votre recommandation et les preuves de recette. Ne vous notez pas sur la qualité du texte généré : notez ce que vous avez effectivement vérifié.</p>
-    <a class="button plain" href="./downloads/fiche-recette-mix.md" download>Télécharger la fiche décision et recette</a>
+    <a class="button plain" href="./downloads/fiche-recette-mix.md" download>Télécharger la fiche décision et recette</a>`}
   </section>`;
 }
 

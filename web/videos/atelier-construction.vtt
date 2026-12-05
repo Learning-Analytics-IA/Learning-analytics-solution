@@ -1,0 +1,54 @@
+WEBVTT
+
+00:00:00.480 --> 00:00:04.449
+Si vous dites à Claude « fais-moi un
+tableau de bord », il peut vous sortir un
+
+00:00:04.449 --> 00:00:06.433
+très bel écran… avec un mauvais calcul.
+
+00:00:06.863 --> 00:00:09.160
+Donnez-lui plutôt une toute petite
+mission.
+
+00:00:10.320 --> 00:00:14.888
+Voici le fichier. Écris d’abord un test.
+Sur la période de référence, je veux
+
+00:00:14.888 --> 00:00:19.041
+retrouver cinq cents commandes, dix mille
+sessions, et cinq pour cent.
+
+00:00:19.381 --> 00:00:23.856
+Une fois ce test vérifié, demandez la
+fonction, puis exécutez-la.
+
+00:00:25.320 --> 00:00:30.323
+Ensuite seulement, branchez l’écran. Le
+curseur doit changer le scénario, jamais
+
+00:00:30.323 --> 00:00:31.762
+les résultats observés.
+
+00:00:32.192 --> 00:00:37.110
+Essayez les deux extrêmes. Vous devez
+lire trois pour cent d’un côté, huit de
+
+00:00:37.110 --> 00:00:37.621
+l’autre.
+
+00:00:39.320 --> 00:00:44.245
+Dernière vérification. Dupliquez une
+ligne. Puis essayez un canal sans
+
+00:00:44.245 --> 00:00:44.808
+session.
+
+00:00:45.238 --> 00:00:49.276
+Si l’app vous sert un taux impeccable
+comme si de rien n’était, ne la livrez
+
+00:00:49.276 --> 00:00:51.933
+pas. Votre test vient de trouver un vrai
+problème.
+

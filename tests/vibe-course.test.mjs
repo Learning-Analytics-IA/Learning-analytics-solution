@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {pathSteps} from '../web/vibe-path.mjs';
 import {labCase,periodMetrics,simulateMix} from '../web/vibe-lab.mjs';
 import {renderVibeCourse} from '../web/vibe-course.mjs';
 import {buildReport,demoPayload} from '../web/driver-core.mjs';
@@ -64,12 +65,12 @@ test('Le jeu du projet confirme le mix sans changement des taux par canal',async
  assert.throws(()=>readFixture(csv.replace(',4000,320,',',0,320,')),/incohérents/);
 });
 
-test('Chaque module a sa capsule, son affiche et ses sous-titres français',async()=>{
+test('Les quatre scènes et les sept capsules de référence ont des médias locaux accessibles',async()=>{
  const main={innerHTML:'',querySelector:()=>({valueAsNumber:25,addEventListener(){},setAttribute(){}})};
  renderVibeCourse({main});
  const players=[...main.innerHTML.matchAll(/<video[^>]+poster="\.\/(videos\/[^"]+)"[^>]*>\s*<source src="\.\/(videos\/[^"]+)" type="video\/mp4">\s*<track kind="captions" src="\.\/(videos\/[^"]+)" srclang="fr"/g)];
- assert.equal(players.length,7);
- assert.equal(new Set(players.map(p=>p[2])).size,7);
+ assert.equal(players.length,11);
+ assert.equal(new Set(players.map(p=>p[2])).size,11);
  for(const [,poster,mp4,vtt] of players){
   const media=await readFile(new URL('../web/'+mp4,import.meta.url));
   assert.equal(media.toString('ascii',4,8),'ftyp');
@@ -77,7 +78,7 @@ test('Chaque module a sa capsule, son affiche et ses sous-titres français',asyn
   assert.equal(cover.readUInt16BE(0),0xffd8);
   assert.match(await readFile(new URL('../web/'+vtt,import.meta.url),'utf8'),/^WEBVTT/);
  }
- assert.equal((main.innerHTML.match(/preload="none"/g)||[]).length,7);
+ assert.equal((main.innerHTML.match(/preload="none"/g)||[]).length,11);
  assert.doesNotMatch(main.innerHTML,/<video[^>]+autoplay/);
 });
 
@@ -118,4 +119,21 @@ test('Les commandes du simulateur mettent à jour le résultat sans changer le r
  assert.equal(main.innerHTML,initialView);
  nodes.get('#vibe-jump-lab').events.click();
  assert.equal(nodes.get('#vibe-lab-title').focused,true);
+});
+
+test('Le parcours place un seul cas au premier plan et mène au livrable',()=>{
+ const main={innerHTML:'',querySelector:()=>({valueAsNumber:25,addEventListener(){},setAttribute(){}})};
+ renderVibeCourse({main});
+ assert.deepEqual(pathSteps.map(s=>s.key),['enquete','calcul','construction','comite']);
+ assert.equal(pathSteps.reduce((total,s)=>total+s.minutes,0),210);
+ const view=main.innerHTML;
+ for(const {key} of pathSteps){
+  assert.match(view,new RegExp('id="path-'+key+'"'));
+  assert.ok(view.indexOf('id="path-'+key+'"')<view.indexOf('path-library'));
+  assert.ok(view.includes('videos/atelier-'+key+'.mp4'));
+ }
+ assert.equal((view.match(/id="mix-crm"/g)??[]).length,1);
+ assert.ok(view.indexOf('id="path-calcul"')<view.indexOf('id="mix-crm"'));
+ assert.ok(view.indexOf('id="mix-crm"')<view.indexOf('id="path-construction"'));
+ assert.match(view,/fiche-recette-mix\.md/);
 });
