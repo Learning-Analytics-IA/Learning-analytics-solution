@@ -64,8 +64,8 @@ export function renderVibeCourse({main}) {
     </section>
     ${mixLabView()}
     <section class="section panel lesson" aria-labelledby="vibe-choice">
-      <h2 id="vibe-choice">À vous de décider</h2>
-      <p>Après ce diagnostic, que recommandez-vous au responsable e-commerce ?</p>
+      <h2 id="vibe-choice">Quiz Driver Tree : à vous de décider</h2>
+      <p>Revenez au premier cas, sur les remises. Après ce diagnostic, que recommandez-vous au responsable e-commerce ?</p>
       <form id="vibe-quiz">
         <fieldset><legend>Sélectionnez une recommandation</legend>
           <div><label><input type="radio" name="decision" value="remise" required> Réduire immédiatement les remises sur tous les produits.</label></div>
