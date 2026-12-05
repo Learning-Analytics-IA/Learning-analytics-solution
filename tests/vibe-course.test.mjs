@@ -137,3 +137,25 @@ test('Le parcours place un seul cas au premier plan et mène au livrable',()=>{
  assert.ok(view.indexOf('id="mix-crm"')<view.indexOf('id="path-construction"'));
  assert.match(view,/fiche-recette-mix\.md/);
 });
+
+test('Le kit est accessible et le parcours montre le rouge puis le premier KPI',async()=>{
+ const main={innerHTML:'',querySelector:()=>({valueAsNumber:25,addEventListener(){},setAttribute(){}})};
+ renderVibeCourse({main});
+ const page=main.innerHTML;
+ assert.match(page,/atelier-mix-kit\.zip/);
+ assert.match(page,/node --test kpi\.test\.mjs[\s\S]*fail 2[\s\S]*pass 2[\s\S]*node kpi-cli\.mjs/);
+ assert.match(page,/observee,paid,0,0,0/);
+ const zip=await readFile(new URL('../web/downloads/atelier-mix-kit.zip',import.meta.url));
+ assert.equal(zip.readUInt32LE(0),0x04034b50);
+ for(const f of ['kpi.mjs','kpi.test.mjs','kpi-cli.mjs','starter-data-app.mjs','atelier-mix-acquisition.csv','README.txt']) assert.ok(zip.includes('atelier-mix/'+f));
+});
+
+test('Les quatre scènes et les sept capsules signalent la voix de synthèse et les crédits',()=>{
+ const main={innerHTML:'',querySelector:()=>({valueAsNumber:25,addEventListener(){},setAttribute(){}})};
+ renderVibeCourse({main});
+ assert.equal((main.innerHTML.match(/Voix de synthèse en français/g)??[]).length,11);
+ assert.doesNotMatch(main.innerHTML,/Voix off en français/);
+ assert.match(main.innerHTML,/fr_FR-siwis-medium/);
+ assert.match(main.innerHTML,/creativecommons\.org\/licenses\/by\/4\.0/);
+ assert.ok(main.innerHTML.indexOf('class="vibe-credits"')<main.innerHTML.indexOf('class="section panel lesson path-library"'));
+});

@@ -62,3 +62,6 @@
 .path-library summary{cursor:pointer}
 .path-step .path-prompt{margin:.65rem 0}
 @media(max-width:46rem){.path-film{float:none;width:min(100%,16.5rem);margin:1rem 0 1.25rem}.path-map ol{grid-template-columns:1fr}}
+
+.vibe-credits{font-size:.875rem;line-height:1.6;color:var(--muted);margin:1rem 0}.vibe-credits a{text-decoration:underline}
+.path-first-build li{margin-block:1rem}.path-first-build pre{white-space:pre-wrap;overflow-wrap:anywhere}.path-first-build blockquote{margin:.65rem 0;padding:.7rem 1rem;border-left:3px solid #427c64;background:white;color:#1b3529}

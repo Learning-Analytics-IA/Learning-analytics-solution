@@ -12,7 +12,7 @@ function moduleView(lesson,index){
    <p><strong>Objectif.</strong> ${esc(lesson.goal)}</p>
    <p class="notice"><strong>Livrable :</strong> ${esc(lesson.deliverable)}</p>
    <figure class="vibe-video">
-    <figcaption><strong>Capsule animée · 49 s</strong><span>Voix off en français et sous-titres activables.</span></figcaption>
+    <figcaption><strong>Capsule animée · 49 s</strong><span>Voix de synthèse en français et sous-titres activables. Capsule réalisée avec l’aide de l’IA.</span></figcaption>
     <video controls playsinline preload="none" width="360" height="640" poster="./videos/${videoStems[index]}.jpg" aria-label="Capsule : ${esc(lesson.title)}">
      <source src="./videos/${videoStems[index]}.mp4" type="video/mp4">
      <track kind="captions" src="./videos/${videoStems[index]}.vtt" srclang="fr" label="Français">
@@ -44,6 +44,7 @@ export function renderVibeCourse({main}) {
     </section>
     ${pathNav()}
     ${pathView()}
+    <p class="vibe-credits">Voix de synthèse produites avec <a href="https://github.com/rhasspy/piper">Piper</a> (modèle <a href="https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/siwis/medium">fr_FR-siwis-medium</a>, entraîné sur le <a href="https://datashare.is.ed.ac.uk/handle/10283/2353">corpus SIWIS</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>). Animations et textes réalisés avec l’aide de l’IA sur des données fictives. Ces crédits s’appliquent aux quatre scènes et aux sept capsules de référence.</p>
     <details class="section panel lesson path-library">
       <summary><strong>Pour aller plus loin : cas Driver Tree et ressources des 7 modules</strong></summary>
       <p>Un cas indépendant sur le chiffre d’affaires retail. À garder pour s’entraîner sur un autre problème une fois la mission acquisition terminée.</p>
