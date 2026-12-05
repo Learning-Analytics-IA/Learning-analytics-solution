@@ -1,5 +1,6 @@
 // Public training module. All data are synthetic; no AI request from the browser.
 import {lessons} from './vibe-lessons.mjs';
+import {bindMixLab,mixLabView} from './vibe-lab.mjs';
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const videoStems=["01_cadrer-la-decision", "02_contrat-kpi", "03_decomposer-le-ca", "04_construire-avec-claude", "05_tester-les-chiffres", "06_concevoir-le-test", "07_projet-mix-acquisition"];
 function moduleView(lesson,index){
@@ -39,7 +40,7 @@ export function renderVibeCourse({main}) {
       <h1 class="page-title" id="vibe-title">Construire une data app avec Claude</h1>
       <p class="page-intro">7 modules · 5 h 40 de pratique estimée · niveau intermédiaire. Le vibe coding consiste ici à décrire l’app à Claude, faire relire le code proposé et itérer avec des tests. Le point de départ n’est pas le graphique : c’est la décision que l’app doit aider à prendre.</p>
       <div class="notice">Cas retail synthétique. Le parcours et les calculs n’appellent pas Claude : utilisez les prompts dans votre propre session si vous en avez une. N’y collez ni données client, ni identifiants, ni clés.</div>
-      <div class="actions"><a class="button black" href="#outil">Ouvrir la data app Driver Tree ↗</a><a class="button plain" href="#cours">Revoir les bases du Driver Tree</a></div>
+      <div class="actions"><a class="button black" href="#outil">Ouvrir la data app Driver Tree ↗</a><a class="button plain" href="#cours">Revoir les bases du Driver Tree</a><button type="button" class="button plain" id="vibe-jump-lab">Essayer le simulateur de mix</button></div>
     </section>
     <section class="section panel lesson" aria-labelledby="vibe-case">
       <h2 id="vibe-case">Cas pratique : faut-il revoir les remises ?</h2>
@@ -61,6 +62,7 @@ export function renderVibeCourse({main}) {
       <p>Chaque module comprend la méthode, un exercice à tenter avant d’ouvrir le corrigé et un prompt à adapter. Conservez les livrables : ils composent le projet final.</p>
       <div class="vibe-modules">${lessons.map(moduleView).join('')}</div>
     </section>
+    ${mixLabView()}
     <section class="section panel lesson" aria-labelledby="vibe-choice">
       <h2 id="vibe-choice">À vous de décider</h2>
       <p>Après ce diagnostic, que recommandez-vous au responsable e-commerce ?</p>
@@ -74,6 +76,8 @@ export function renderVibeCourse({main}) {
         <p id="vibe-feedback" role="status" aria-live="polite"></p>
       </form>
     </section>`;
+  bindMixLab(main);
+  main.querySelector('#vibe-jump-lab').addEventListener('click',()=>main.querySelector('#vibe-lab-title').focus());
   const form=main.querySelector('#vibe-quiz');
   const feedback=main.querySelector('#vibe-feedback');
   form.addEventListener('change',()=>{feedback.textContent='';});
