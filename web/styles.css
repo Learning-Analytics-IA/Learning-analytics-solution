@@ -28,3 +28,17 @@
 .vibe-video figcaption{margin-bottom:.55rem;line-height:1.55}
 .vibe-video figcaption span{display:block;color:#53665d;font-size:.95rem}
 .vibe-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#112c25;border-radius:12px}
+
+/* Training lab: horizontal scroll stays inside the data table on phones. */
+.vibe-lab p{max-width:76ch}
+.mix-lab-table{overflow-x:auto;margin:1.25rem 0;border:1px solid #d5dad8;border-radius:12px}
+.mix-lab-table table{min-width:36rem;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.mix-lab-table caption{text-align:left;padding:.75rem;font-weight:600}
+.mix-lab-table th,.mix-lab-table td{text-align:right;padding:.68rem .75rem;border-top:1px solid #d5dad8;white-space:nowrap}
+.mix-lab-table th:first-child{text-align:left}
+.mix-lab-sim{padding:1rem;background:#edf5f2;color:#182b28;border:1px solid #c7dad2;border-radius:12px;margin:1.25rem 0}
+.mix-lab-sim label{display:block}
+.mix-lab-sim input[type=range]{display:block;max-width:32rem;width:100%;height:2.75rem;padding:0;accent-color:#245d51}
+.mix-lab-sim [role=status]{min-height:3em;font-weight:600;font-variant-numeric:tabular-nums}
+.vibe-lab .vibe-answer{margin-block:.65rem}
+.vibe-lab :focus-visible{outline:2px solid #245d51;outline-offset:3px}
