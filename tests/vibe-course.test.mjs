@@ -78,3 +78,12 @@ test('Chaque module a sa capsule, son affiche et ses sous-titres français',asyn
  assert.equal((main.innerHTML.match(/preload="none"/g)||[]).length,7);
  assert.doesNotMatch(main.innerHTML,/<video[^>]+autoplay/);
 });
+
+test('Les capsules signalent la voix de synthèse et créditent la licence CC BY 4.0',()=>{
+  const main={innerHTML:'',querySelector:()=>({addEventListener(){},textContent:''})};
+  renderVibeCourse({main});
+  assert.equal((main.innerHTML.match(/Voix de synthèse en français/g)??[]).length,7);
+  assert.doesNotMatch(main.innerHTML,/Voix off en français/);
+  assert.match(main.innerHTML,/fr_FR-siwis-medium/);
+  assert.match(main.innerHTML,/creativecommons\.org\/licenses\/by\/4\.0/);
+});

@@ -10,7 +10,7 @@ function moduleView(lesson,index){
    <p><strong>Objectif.</strong> ${esc(lesson.goal)}</p>
    <p class="notice"><strong>Livrable :</strong> ${esc(lesson.deliverable)}</p>
    <figure class="vibe-video">
-    <figcaption><strong>Capsule animée · 49 s</strong><span>Voix off en français et sous-titres activables.</span></figcaption>
+    <figcaption><strong>Capsule animée · 49 s</strong><span>Voix de synthèse en français et sous-titres activables. Capsule réalisée avec l’aide de l’IA.</span></figcaption>
     <video controls playsinline preload="none" width="360" height="640" poster="./videos/${videoStems[index]}.jpg" aria-label="Capsule : ${esc(lesson.title)}">
      <source src="./videos/${videoStems[index]}.mp4" type="video/mp4">
      <track kind="captions" src="./videos/${videoStems[index]}.vtt" srclang="fr" label="Français">
@@ -60,6 +60,7 @@ export function renderVibeCourse({main}) {
       <h2 id="vibe-steps">Le parcours complet</h2>
       <p>Chaque module comprend la méthode, un exercice à tenter avant d’ouvrir le corrigé et un prompt à adapter. Conservez les livrables : ils composent le projet final.</p>
       <div class="vibe-modules">${lessons.map(moduleView).join('')}</div>
+      <p class="vibe-credits">Les voix off des capsules sont des voix de synthèse générées avec <a href="https://github.com/rhasspy/piper">Piper</a>, à partir du modèle <a href="https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/siwis/medium">fr_FR-siwis-medium</a> entraîné sur le <a href="https://datashare.is.ed.ac.uk/handle/10283/2353">corpus SIWIS</a>, sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>. Animations et textes réalisés avec l’aide de l’IA, sur des données fictives.</p>
     </section>
     <section class="section panel lesson" aria-labelledby="vibe-choice">
       <h2 id="vibe-choice">À vous de décider</h2>
