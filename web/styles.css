@@ -28,4 +28,40 @@
 .vibe-video figcaption{margin-bottom:.55rem;line-height:1.55}
 .vibe-video figcaption span{display:block;color:#53665d;font-size:.95rem}
 .vibe-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#112c25;border-radius:12px}
-.vibe-credits{font-size:12px;color:var(--muted);line-height:1.7;margin-top:18px}.vibe-credits a{text-decoration:underline}
+
+/* Training lab: horizontal scroll stays inside the data table on phones. */
+.vibe-lab p{max-width:76ch}
+.mix-lab-table{overflow-x:auto;margin:1.25rem 0;border:1px solid #d5dad8;border-radius:12px}
+.mix-lab-table table{min-width:36rem;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.mix-lab-table caption{text-align:left;padding:.75rem;font-weight:600}
+.mix-lab-table th,.mix-lab-table td{text-align:right;padding:.68rem .75rem;border-top:1px solid #d5dad8;white-space:nowrap}
+.mix-lab-table th:first-child{text-align:left}
+.mix-lab-sim{padding:1rem;background:#edf5f2;color:#182b28;border:1px solid #c7dad2;border-radius:12px;margin:1.25rem 0}
+.mix-lab-sim label{display:block}
+.mix-lab-sim input[type=range]{display:block;max-width:32rem;width:100%;height:2.75rem;padding:0;accent-color:#245d51}
+.mix-lab-sim [role=status]{min-height:3em;font-weight:600;font-variant-numeric:tabular-nums}
+.vibe-lab .vibe-answer{margin-block:.65rem}
+.vibe-lab :focus-visible{outline:2px solid #245d51;outline-offset:3px}
+
+/* One case from the first decision to the debrief. */
+.path-map{background:#e8f1eb;border:1px solid #cbdcd2;border-radius:20px;padding:clamp(1rem,3vw,2rem);color:#16332a}
+.path-map h2{margin-top:0}
+.path-map ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.6rem;list-style:none;padding:0}
+.path-map button{border:1px solid #b6d0c0;border-radius:12px;background:#fff;color:#16332a;width:100%;height:100%;display:flex;align-items:flex-start;text-align:left;gap:.7rem;padding:.8rem;font:inherit;cursor:pointer}
+.path-map button:hover,.path-map button:focus-visible{background:#f9fff9;border-color:#487e69}
+.path-map .path-number{font-variant-numeric:tabular-nums;font-weight:700;color:#48715e}
+.path-map small{display:block;font-size:.88rem;margin-top:.25rem}
+.path-meta{margin-bottom:0}
+.path-step{scroll-margin-top:2rem}
+.path-step h2{scroll-margin-top:5rem}
+.path-deliverable{border-left:4px solid #427c64;padding:.45rem .8rem;background:#ebf4ee;color:#153429}
+.path-practice{margin:1rem 0;background:#f1f5ee;padding:.8rem 1rem;border-radius:12px;color:#1b3529}
+.path-film{float:right;width:min(34%,17rem);margin:.1rem 0 1rem 1.4rem}
+.path-step::after{content:"";display:block;clear:both}
+.path-step .vibe-lab{clear:both}
+.path-library summary{cursor:pointer}
+.path-step .path-prompt{margin:.65rem 0}
+@media(max-width:46rem){.path-film{float:none;width:min(100%,16.5rem);margin:1rem 0 1.25rem}.path-map ol{grid-template-columns:1fr}}
+
+.vibe-credits{font-size:.875rem;line-height:1.6;color:var(--muted);margin:1rem 0}.vibe-credits a{text-decoration:underline}
+.path-first-build li{margin-block:1rem}.path-first-build pre{white-space:pre-wrap;overflow-wrap:anywhere}.path-first-build blockquote{margin:.65rem 0;padding:.7rem 1rem;border-left:3px solid #427c64;background:white;color:#1b3529}
