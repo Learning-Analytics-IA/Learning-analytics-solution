@@ -35,5 +35,6 @@ node starter-data-app.mjs atelier-mix-acquisition.csv</code></pre>
     <pre class="vibe-code"><code>node kpi-cli.mjs</code></pre>
     <p>Attendu : Référence <strong>5,00 % et 3,00 €/session</strong> ; Observée <strong>4,25 % et 2,55 €/session</strong>. Comparez avec votre feuille de l’étape 2 avant de créer l’interface.</p>
   </li>
- </ol></section>`;
+ </ol>
+ <p><strong>Après le premier calcul :</strong> faites une copie du CSV, nommez-la <code>copie.csv</code> et remplacez la ligne du Paid observé par <code>observee,paid,0,0,0</code>. Lancez <code>node kpi-cli.mjs copie.csv</code>. Le Paid n’a pas de taux calculable ; le 8,00 % sur le CRM seul ne se compare pas au 5,00 % tous canaux. Le fichier et les tests de référence restent intacts.</p></section>`;
 }
