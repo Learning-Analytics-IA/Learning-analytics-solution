@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {conversionBridge,homeView,ficheMarkdown} from '../web/home-demo.mjs';
+import {conversionBridge,homeView,ficheMarkdown,bindHome} from '../web/home-demo.mjs';
 
 test('le pont de conversion sépare mix et performance sans écart résiduel', () => {
   const b=conversionBridge();
@@ -25,4 +25,35 @@ test('la fiche décision garde chiffre, hypothèse, limite et recommandation', (
   const md=ficheMarkdown({chiffre:'TT −0,75 pt',hypothese:'',limite:'taux constants',reco:'mesurer'});
   for (const h of ['## Chiffre','## Hypothèse','## Limite','## Recommandation']) assert.ok(md.includes(h),h);
   assert.match(md,/## Hypothèse\n\(à compléter\)/);
+});
+
+test('les quatre champs de la fiche survivent au remontage, même quand un champ est effacé', () => {
+  const makeView=()=>{
+    const field=value=>Object.assign(new EventTarget(),{value});
+    const nodes={
+      '#home-mix-crm':Object.assign(field('25'),{valueAsNumber:25,setAttribute(){}}),
+      '#home-mix-result':{},
+      '#fiche-download':new EventTarget(),
+      '#fiche-chiffre':field('Chiffre proposé'),
+      '#fiche-hypothese':field(''),
+      '#fiche-limite':field('Limite proposée'),
+      '#fiche-reco':field('')
+    };
+    return {querySelector:id=>nodes[id],querySelectorAll:()=>[]};
+  };
+  const draft={
+    '#fiche-chiffre':'−0,75 pt',
+    '#fiche-hypothese':'Part CRM plus faible.',
+    '#fiche-limite':'',
+    '#fiche-reco':'Comparer la marge des canaux.'
+  };
+  const first=makeView();
+  bindHome(first);
+  for(const [id,value] of Object.entries(draft)){
+    first.querySelector(id).value=value;
+    first.querySelector(id).dispatchEvent(new Event('input'));
+  }
+  const returned=makeView();
+  bindHome(returned);
+  for(const [id,value] of Object.entries(draft)) assert.equal(returned.querySelector(id).value,value,id);
 });

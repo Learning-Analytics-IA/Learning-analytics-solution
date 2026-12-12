@@ -125,6 +125,11 @@ export function ficheMarkdown(fields) {
   return `# Fiche décision · Mix d’acquisition (données fictives)\n\nQuestion : la conversion baisse, est-ce le mix des canaux ou leur performance ?\n\n## Chiffre\n${line(fields.chiffre)}\n\n## Hypothèse\n${line(fields.hypothese)}\n\n## Limite\n${line(fields.limite)}\n\n## Recommandation\n${line(fields.reco)}\n`;
 }
 
+// Routes replace the home DOM. Keep only the decision draft in this page's
+// memory, not in browser storage, so a new page starts from the defaults.
+const decisionFields=['chiffre','hypothese','limite','reco'];
+const decisionDraft=new Map();
+
 export function bindHome(main) {
   const input=main.querySelector('#home-mix-crm');
   const result=main.querySelector('#home-mix-result');
@@ -138,9 +143,14 @@ export function bindHome(main) {
   input.addEventListener('input',render);
   main.querySelectorAll('[data-home-share]').forEach(button=>button.addEventListener('click',()=>{input.valueAsNumber=Number(button.dataset.homeShare);render();}));
   render();
+  const fields=decisionFields.map(id=>{
+    const field=main.querySelector('#fiche-'+id);
+    if(decisionDraft.has(id)) field.value=decisionDraft.get(id);
+    field.addEventListener('input',()=>decisionDraft.set(id,field.value));
+    return [id,field];
+  });
   main.querySelector('#fiche-download').addEventListener('click',()=>{
-    const value=id=>main.querySelector('#fiche-'+id).value;
-    const text=ficheMarkdown({chiffre:value('chiffre'),hypothese:value('hypothese'),limite:value('limite'),reco:value('reco')});
+    const text=ficheMarkdown(Object.fromEntries(fields.map(([id,field])=>[id,field.value])));
     const url=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));
     const a=document.createElement('a');a.href=url;a.download='fiche-decision-mix.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
