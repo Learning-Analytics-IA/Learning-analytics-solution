@@ -26,6 +26,21 @@ Utilise le [jeu synthétique du projet](../examples/driver-tree/exemple.json) da
 3. **Provoque un échec.** Refais le calcul avec la valeur du CA net manquante : l'outil ne doit pas interpréter l'absence comme zéro ni présenter de contribution. Avec deux contextes différents, par exemple HT et TTC, les résultats ne doivent pas être comparés. Note les champs en cause et ce qui doit être corrigé ou expliqué avant de poursuivre.
 4. **Décide.** Le diagnostic comptable pointe le taux de transformation et la démarque. Demande une ventilation par canal ou famille produit avant de changer une promo. La décomposition explique arithmétiquement l'écart, mais ne prouve pas qu'une promotion ou un autre événement a causé la baisse.
 
+## Cas piège : les calculs sont justes, le fichier est incomplet
+
+Ces quatre lignes fictives reproduisent exactement le jeu de l'atelier. Cet exercice se fait **avant** l'import : l'outil actuel reçoit les totaux par période, sans pouvoir contrôler la couverture des canaux.
+
+| Période | Canal | Sessions | Commandes | Unités | CA brut HT | CA net HT |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Référence | Web | 8 000 | 800 | 1 600 | 25 600 € | 24 000 € |
+| Référence | Boutique | 2 000 | 200 | 400 | 6 400 € | 6 000 € |
+| Observée | Web | 8 500 | 750 | 1 500 | 24 000 € | 21 600 € |
+| Observée | Boutique | 1 500 | 150 | 300 | 4 800 € | 3 600 € |
+
+1. Retire la dernière ligne comme si elle n'avait pas été livrée. Recalcule le Driver Tree observé : tous les champs agrégés sont renseignés, et **8 500 × (750 / 8 500) × 2 × 16 € × 90 % = 21 600 €**. Pourquoi **−28 %** par rapport aux 30 000 € de référence est-il un faux résultat global ?
+2. Contrôle les canaux attendus par période (Web et Boutique) et compare le total à celui d'une source indépendante sur le même périmètre. Pour l'exercice, suppose que la comptabilité confirme **25 200 € HT** pour la période observée. Il manque 3 600 €. La publication du résultat global s'arrête ici : **« CA global non comparable : canal Boutique absent. »** Les 21 600 € décrivent le Web seul.
+3. Rétablis la ligne Boutique et rejoue les contrôles d'entrée, puis l'agrégation, les indicateurs et le rapport. Le résultat global redevient **−16 %**. Une autre personne doit pouvoir retrouver le contrôle qui bloque et le résultat corrigé sans interroger une IA.
+
 ## Comment faire travailler Claude ou ChatGPT
 
 > Commence par montrer le pipeline : pour chaque étape, donne les entrées, la règle, la sortie, le contrôle et le comportement si le contrôle échoue. Laisse les conventions ambiguës en question ouverte. Écris ensuite le calcul dans un seul endroit et propose un résultat attendu que je peux vérifier à la main. Ajoute un test nominal, un test avec une donnée manquante et un test avec un contexte incompatible. Vérifie que le rapport et l'écran lisent le même résultat.
