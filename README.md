@@ -12,4 +12,6 @@ Node.js 24 : `npm ci`, `npm test`, `npm run build`, puis `npm run dev` pour serv
 
 [Mode d’emploi et limites](docs/driver-tree.md). [Exemple JSON à importer](examples/driver-tree/exemple.json).
 
+[Atelier : construire et vérifier le pipeline de bout en bout](docs/construire-pipeline-verifiable.md).
+
 Les comptes et historiques précédemment enregistrés restent accessibles via #compte ; Driver Tree n’enregistre pas automatiquement ses rapports dans le cloud. Aucune migration de base n’est requise pour cette version. Les documents et exemples historiques du dépôt ne constituent pas un catalogue de fonctionnalités actuelles du site.
